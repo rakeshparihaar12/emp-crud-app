@@ -18,7 +18,7 @@ export default function Editemp() {
   useEffect(() => {
     const fetchEmployee = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/employees/${id}`);
+        const res = await axios.get(`https://emp-crud-app.onrender.com/api/employees/${id}`);
         setFormData({
           name: res.data.name,
           email: res.data.email,
@@ -42,7 +42,7 @@ export default function Editemp() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.put(`http://localhost:5000/api/employees/${id}`, formData);
+      await axios.put(`https://emp-crud-app.onrender.com/api/employees/${id}`, formData);
       navigate('/employees');
     } catch (error) {
       alert('Error updating employee');

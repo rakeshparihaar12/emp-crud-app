@@ -14,7 +14,10 @@ connectDB();
 const app = express();
 
 // 3. Global Middleware
-app.use(cors()); // Allows frontend (Vite) to communicate with backend
+app.use(cors({
+  origin: "https://your-frontend.vercel.app",
+  credentials: true
+})); // Allows frontend (Vite) to communicate with backend
 app.use(express.json()); // Parses incoming JSON payloads
 
 // 4. API Routes

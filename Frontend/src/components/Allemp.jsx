@@ -9,7 +9,7 @@ export default function Allemp() {
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/employees');
+        const res = await axios.get('https://emp-crud-app.onrender.com/api/employees');
         setEmployees(res.data);
       } catch (error) {
         console.error('Error fetching employees:', error);
@@ -23,7 +23,7 @@ export default function Allemp() {
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this employee?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/employees/${id}`);
+      await axios.delete(`https://emp-crud-app.onrender.com/api/employees/${id}`);
       setEmployees(employees.filter((emp) => emp._id !== id));
     } catch (error) {
       alert('Failed to delete employee');

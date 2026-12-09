@@ -18,7 +18,7 @@ export default function Createemp() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/employees', formData);
+      await axios.post('https://emp-crud-app.onrender.com/api/employees', formData);
       setStatus('Employee created successfully!');
       setFormData({ name: '', email: '', phone: '', age: '', salary: '' });
     } catch (error) {
